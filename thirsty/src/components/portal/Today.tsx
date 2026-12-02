@@ -43,7 +43,7 @@ export function Today({ restaurantId: id, role }: TabProps) {
         </p>
       )}
 
-      <h2 className="display text-3xl text-cream">Heute</h2>
+      <h2 className="display text-2xl text-cream">Heute</h2>
       {spots.length === 0 ? (
         <p className="card text-stone-600">
           Heute keine Angebote. {canEdit && <Link href={`${base}&tab=angebote`} className="font-medium text-brand-700 underline">Angebot ausschreiben</Link>}

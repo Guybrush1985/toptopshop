@@ -55,7 +55,7 @@ export function Menu({ restaurantId: id }: TabProps) {
           }
         }}
       >
-        <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Gericht hinzufügen</h2>
+        <h2 className="font-display text-xl uppercase tracking-wide text-cream">Gericht hinzufügen</h2>
         <Notice error={error} />
         <Field label="Kategorie"><input className="input" name="category" list="cats" placeholder="Vorspeisen" required /></Field>
         <datalist id="cats">{[...new Set(["Vorspeisen", "Hauptgerichte", "Desserts", "Getränke", ...categories])].map((c) => <option key={c} value={c} />)}</datalist>
@@ -82,7 +82,7 @@ function MenuImport({ restaurantId: id }: { restaurantId: string }) {
   const [done, setDone] = useState<string>();
   return (
     <div className="card space-y-3">
-      <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Karte hochladen</h2>
+      <h2 className="font-display text-xl uppercase tracking-wide text-cream">Karte hochladen</h2>
       <p className="text-sm text-cream/70">PDF oder Foto deiner Speisekarte. Die KI liest Gerichte und Preise aus, du prüfst sie vor dem Übernehmen.</p>
       <Notice error={error} success={done} />
       <input className="input" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" onChange={(e) => { setFile(e.target.files?.[0]); setItems(undefined); setDone(undefined); }} />

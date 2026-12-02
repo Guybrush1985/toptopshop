@@ -41,7 +41,7 @@ export function Team({ restaurantId: id, role }: TabProps) {
             run(() => addMember(id, f.get("email"), f.get("role") as MemberRole));
           }}
         >
-          <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Person hinzufügen</h2>
+          <h2 className="font-display text-xl uppercase tracking-wide text-cream">Person hinzufügen</h2>
           <Notice error={error} />
           <Field label="E-Mail des earlybird.eat-Kontos"><input className="input" type="email" name="email" required /></Field>
           <Field label="Rolle">

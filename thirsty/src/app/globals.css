@@ -17,26 +17,26 @@
 
 @layer components {
   .input {
-    @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-cream placeholder:text-cream/30 transition focus:border-lime focus:bg-white/[0.07] focus:outline-none;
+    @apply w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-cream placeholder:text-cream/30 transition focus:border-lime focus:bg-white/[0.07] focus:outline-none;
   }
   select.input { @apply pr-8; }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-2.5 font-bold text-ink shadow-[0_0_0_0_rgba(212,255,58,0)] transition hover:shadow-[0_0_32px_-4px_rgba(212,255,58,.55)] active:scale-[.98] disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-lime px-4 py-2 text-sm font-bold text-ink shadow-[0_0_0_0_rgba(212,255,58,0)] transition hover:shadow-[0_0_32px_-4px_rgba(212,255,58,.55)] active:scale-[.98] disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 font-semibold text-cream transition hover:border-white/30 hover:bg-white/[0.08];
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-cream transition hover:border-white/30 hover:bg-white/[0.08];
   }
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hot/40 px-3.5 py-1.5 text-sm font-semibold text-hot-soft transition hover:bg-hot/10;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hot/40 px-3 py-1 text-xs font-semibold text-hot-soft transition hover:bg-hot/10;
   }
   .card {
-    @apply rounded-3xl border border-white/[0.08] bg-ink-2/80 p-5 backdrop-blur;
+    @apply rounded-2xl border border-white/[0.08] bg-ink-2/80 p-4 backdrop-blur;
   }
   .label {
-    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[.14em] text-cream/50;
+    @apply mb-1 block text-xs font-semibold text-cream/60;
   }
   .chip {
-    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-xs font-medium text-cream/80;
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[11px] font-medium text-cream/80;
   }
   .display {
     @apply font-display uppercase leading-[.86] tracking-[-.01em];
@@ -66,8 +66,8 @@
   position: absolute; left: 0; top: 0;
   transform: translate(-50%, -100%);
   display: inline-flex; align-items: center; white-space: nowrap;
-  padding: 7px 12px 6px; border-radius: 999px;
-  font-family: Anton, sans-serif; font-size: 17px; letter-spacing: .02em; text-transform: uppercase; line-height: 1;
+  padding: 5px 9px 4px; border-radius: 999px;
+  font-family: Anton, sans-serif; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; line-height: 1;
   color: #0b0b0d; cursor: pointer;
   box-shadow: 0 10px 28px -8px rgba(0,0,0,.8), 0 0 0 3px rgba(11,11,13,.9);
   transition: transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s;
@@ -80,7 +80,7 @@
 .thirsty-pin .pin-hot { background: #ff4d1f; }
 .thirsty-pin .pin-pink { background: #ff3d8b; }
 .thirsty-pin .pin:hover { transform: translate(-50%, -100%) scale(1.12); }
-.thirsty-pin .pin-active { transform: translate(-50%, -100%) scale(1.3); box-shadow: 0 14px 40px -6px rgba(0,0,0,.9), 0 0 0 3px #f6efe4; }
+.thirsty-pin .pin-active { transform: translate(-50%, -100%) scale(1.2); box-shadow: 0 14px 40px -6px rgba(0,0,0,.9), 0 0 0 3px #f6efe4; }
 
 /* Ladeanzeige: Sektglas leert sich */
 .sekt-fill { animation: sekt-leeren 1.8s ease-in infinite; }

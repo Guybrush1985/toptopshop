@@ -29,8 +29,8 @@ export function Shell({ children }: { children: ReactNode }) {
     if (APP) void startNative((p) => router.push(p));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className={`grain relative min-h-screen overflow-x-clip ${APP ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : ""}`}>
-      {banner && !APP && <div className="relative z-30 bg-lime py-1.5 pl-4 pr-10 text-center text-[11px] font-semibold uppercase tracking-[.18em] text-ink">
+    <div className={`grain relative min-h-screen overflow-x-clip ${APP ? "pb-[calc(3.75rem+env(safe-area-inset-bottom))]" : ""}`}>
+      {banner && !APP && <div className="relative z-30 bg-lime py-1 pl-4 pr-9 text-center text-[11px] font-semibold leading-snug text-ink">
         {REMOTE ? "earlybird.eat geht im Dezember 2026 live · Bis dahin Testphase, mit „Beispiel“ markierte Restaurants sind erfunden" : "earlybird.eat geht im Dezember 2026 live · Vorschau, Daten liegen nur in diesem Browser"}{" "}
         <Link href="/hinweise/" className="underline decoration-2 underline-offset-2">Mehr</Link>
         <button
@@ -41,13 +41,13 @@ export function Shell({ children }: { children: ReactNode }) {
               localStorage.setItem("firsty-banner", "zu");
             } catch {}
           }}
-          className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-base leading-none hover:bg-ink/10"
+          className="absolute right-1.5 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-base leading-none hover:bg-ink/10"
         >
           ×
         </button>
       </div>}
-      {mounted ? <Suspense fallback={<div className="h-[68px]" />}><Header /></Suspense> : <div className="h-[68px]" />}
-      <main className={bleed ? "" : "mx-auto max-w-5xl px-5 pb-20 pt-10"}>
+      {mounted ? <Suspense fallback={<div className="h-14" />}><Header /></Suspense> : <div className="h-14" />}
+      <main className={bleed ? "" : "mx-auto max-w-5xl px-5 pb-16 pt-8"}>
         {mounted ? <Ready><Suspense fallback={<Loading />}>{children}</Suspense></Ready> : <Loading />}
       </main>
       <Footer />
@@ -73,8 +73,8 @@ function TabBar() {
         {tabs.map(([href, label, d]) => {
           const active = href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, ""));
           return (
-            <Link key={href} href={href} className={`flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] font-semibold ${active ? "text-lime" : "text-cream/60"}`}>
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round" aria-hidden><path d={d} /></svg>
+            <Link key={href} href={href} className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-semibold ${active ? "text-lime" : "text-cream/60"}`}>
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round" aria-hidden><path d={d} /></svg>
               {label}
             </Link>
           );
@@ -87,7 +87,7 @@ function TabBar() {
 function Footer() {
   if (APP) {
     return (
-      <footer className="mt-16 flex flex-wrap justify-center gap-x-5 gap-y-2 border-t border-white/10 px-5 py-6 text-xs text-cream/50">
+      <footer className="mt-12 flex flex-wrap justify-center gap-x-5 gap-y-2 border-t border-white/10 px-5 py-5 text-xs text-cream/50">
         <Link href="/hinweise/">Hinweise</Link>
         <Link href="/agb/">AGB</Link>
         <Link href="/impressum/">Impressum</Link>
@@ -96,8 +96,8 @@ function Footer() {
     );
   }
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-white/10 bg-ink">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 pt-10 text-sm text-cream/60">
+    <footer className="relative mt-16 overflow-hidden border-t border-white/10 bg-ink">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1.5 px-5 pt-6 text-xs text-cream/60">
         <span>earlybird.eat · {REMOTE ? "ein Angebot" : "eine Vorschau"} der TanMeOn GmbH</span>
         <Link href="/fuer-restaurants/" className="hover:text-lime">Für Restaurants</Link>
         <Link href="/hinweise/" className="hover:text-lime">{REMOTE ? "Hinweise zur Testphase" : "Hinweise zur Vorschau"}</Link>
@@ -105,7 +105,7 @@ function Footer() {
         <Link href="/impressum/" className="hover:text-lime">Impressum</Link>
         <Link href="/datenschutz/" className="hover:text-lime">Datenschutz</Link>
       </div>
-      <p aria-hidden className="display pointer-events-none select-none whitespace-nowrap px-3 pb-4 pt-4 text-center text-5xl leading-none sm:text-6xl text-white/[.04]">
+      <p aria-hidden className="display pointer-events-none select-none whitespace-nowrap px-3 pb-3 pt-3 text-center text-4xl leading-none sm:text-5xl text-white/[.04]">
         earlybird.eat
       </p>
     </footer>
@@ -129,23 +129,23 @@ function Header() {
   // Nach Anmeldung oder Registrierung zurück dorthin, wo man war
   const here = path + (params.toString() ? `?${params}` : "");
   const back = ["/login/", "/registrieren/"].includes(path) ? "" : `?weiter=${encodeURIComponent(here)}`;
-  const link = "rounded-full px-3 py-1.5 text-cream/80 transition hover:bg-white/10 hover:text-cream";
+  const link = "rounded-full px-2.5 py-1 text-cream/80 transition hover:bg-white/10 hover:text-cream";
   return (
     <header className={`sticky top-0 z-20 border-b border-white/[.06] bg-ink/70 backdrop-blur-xl ${APP ? "pt-[env(safe-area-inset-top)]" : ""}`}>
-      <nav className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-3">
-        <Link href="/" className="group flex items-baseline gap-1 font-display text-3xl leading-none tracking-wide text-cream" aria-label="earlybird.eat">
-          earlybird<span className="inline-block h-2.5 w-2.5 rounded-full bg-lime transition group-hover:scale-150" />eat
+      <nav className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-5">
+        <Link href="/" className="group flex items-baseline gap-1 font-display text-2xl leading-none tracking-wide text-cream" aria-label="earlybird.eat">
+          earlybird<span className="inline-block h-2 w-2 rounded-full bg-lime transition group-hover:scale-150" />eat
         </Link>
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-1 text-sm font-medium">
+        <div className="ml-auto flex items-center justify-end gap-0.5 whitespace-nowrap text-[13px] font-medium">
           {!(user && !isGuest) && <Link href="/" className={`${link} hidden sm:inline-block`}>Entdecken</Link>}
           {/* In der App übernimmt die Tab-Leiste unten Buchungen und Portal. */}
           {!APP && (isMember || user?.role === "OWNER") && <Link href="/portal/" className={link}>Portal</Link>}
           {user ? (
             <>
               <Link href={isGuest ? "/konto/" : "/portal/"} className="ml-1 flex items-center gap-2 rounded-full border border-white/10 bg-white/[.04] py-1 pl-1 pr-3 text-cream hover:border-lime/60" title="Dein Profil">
-                <span className="relative grid h-8 w-8 place-items-center rounded-full bg-lime font-display text-lg uppercase text-ink">
+                <span className="relative grid h-7 w-7 place-items-center rounded-full bg-lime font-display text-base uppercase text-ink">
                   {user.name.trim()[0] ?? "?"}
-                  <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-ink bg-[#22c55e]" aria-label="angemeldet" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-ink bg-[#22c55e]" aria-label="angemeldet" />
                 </span>
                 <span className="hidden sm:inline">{user.name.split(" ")[0]}</span>
               </Link>
@@ -162,7 +162,7 @@ function Header() {
           ) : (
             <>
               {!APP && <Link href={`/login/${back}`} className={link}>Anmelden</Link>}
-              <Link href={`/registrieren/${back}`} className="btn ml-1 px-4 py-2">Registrieren</Link>
+              <Link href={`/registrieren/${back}`} className="btn ml-1 px-3.5 py-1.5 text-[13px]">Registrieren</Link>
             </>
           )}
         </div>

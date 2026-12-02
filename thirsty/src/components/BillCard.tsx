@@ -35,7 +35,7 @@ export function BillCard({ booking }: { booking: Booking }) {
   return (
     <section className="card space-y-3" data-testid="bill">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Deine Rechnung</h2>
+        <h2 className="font-display text-xl uppercase tracking-wide text-cream">Deine Rechnung</h2>
         <span className="chip">{BILL_STATUS_LABEL[bill.status]}</span>
       </div>
       <Notice error={error} success={info} />
@@ -76,7 +76,7 @@ export function BillCard({ booking }: { booking: Booking }) {
             </div>
           </fieldset>
           <button
-            className="btn w-full py-3 text-lg"
+            className="btn w-full py-2.5"
             disabled={busy}
             onClick={async () => {
               const d = await run(() => payBill(bill.id, tip));

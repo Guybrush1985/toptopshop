@@ -51,7 +51,7 @@ function Konto() {
       <section className="card flex flex-wrap items-center gap-4 border-lime/30">
         <div className="flex-1">
           <p className="text-sm text-cream/60">Schon gespart mit earlybird.eat</p>
-          <p className="display text-6xl text-lime" data-testid="saved">{euro(savedCents)}</p>
+          <p className="display text-4xl text-lime" data-testid="saved">{euro(savedCents)}</p>
           <p className="text-xs text-cream/50">Geschätzt aus {visits.length} {visits.length === 1 ? "Besuch" : "Besuchen"}: Rabatt auf einen typischen Hauptgang je Person (laut Preisniveau, höchstens bis zum Rabatt-Limit), Gratis-Getränk 4 €, Gratis-Dessert 7 €.</p>
         </div>
       </section>
@@ -60,7 +60,7 @@ function Konto() {
         <div className="card">
           <p className="text-sm text-stone-500">Dein Zuverlässigkeitswert</p>
           <p className="mt-1 flex items-center gap-3">
-            <span className="display text-6xl text-lime" data-testid="score">{rel.score}</span>
+            <span className="display text-4xl text-lime" data-testid="score">{rel.score}</span>
             <span className={`rounded-full px-3 py-1 text-sm font-semibold ${TIER_STYLE[rel.tier]}`}>{TIER_LABEL[rel.tier]}</span>
           </p>
           <div className="mt-3 h-2 rounded-full bg-stone-100">
@@ -95,7 +95,7 @@ function Konto() {
       </section>
 
       <section>
-        <h2 className="mb-3 display text-3xl text-cream">Anstehend</h2>
+        <h2 className="mb-3 display text-2xl text-cream">Anstehend</h2>
         {upcoming.length === 0 ? (
           <p className="card text-stone-600">Keine offenen Buchungen. <Link href="/" className="font-medium text-brand-700 underline">Plätze entdecken</Link></p>
         ) : (
@@ -117,7 +117,7 @@ function Konto() {
 
       {past.length > 0 && (
         <section>
-          <h2 className="mb-3 display text-3xl text-cream">Vergangen</h2>
+          <h2 className="mb-3 display text-2xl text-cream">Vergangen</h2>
           <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-ink-2">
             {past.map((b) => (
               <li key={b.id}>
@@ -134,7 +134,7 @@ function Konto() {
       <GuestPayments user={user} />
 
       <section>
-        <h2 className="mb-3 display text-3xl text-cream">Merkliste</h2>
+        <h2 className="mb-3 display text-2xl text-cream">Merkliste</h2>
         {favorites.length === 0 ? (
           <p className="card text-stone-600">Noch nichts gemerkt. Auf einer Restaurantseite kannst du es mit „Merken“ hier ablegen.</p>
         ) : (
@@ -145,7 +145,7 @@ function Konto() {
       </section>
 
       <section>
-        <h2 className="mb-3 display text-3xl text-cream">Meine Bewertungen</h2>
+        <h2 className="mb-3 display text-2xl text-cream">Meine Bewertungen</h2>
         {myReviews.length === 0 ? (
           <p className="card text-stone-600">Noch keine Bewertungen. Nach einem Besuch kannst du in der Buchung bewerten.</p>
         ) : (

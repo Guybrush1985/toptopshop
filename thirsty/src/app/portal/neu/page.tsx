@@ -54,7 +54,7 @@ function Neu() {
         </form>
       ) : hit ? (
         <div className="card space-y-4">
-          <h2 className="display text-3xl text-cream">Ist das dein Restaurant?</h2>
+          <h2 className="display text-2xl text-cream">Ist das dein Restaurant?</h2>
           <div className="rounded-2xl border border-white/10 p-4 text-sm">
             <p className="text-lg font-semibold text-cream">{hit.name || input.name}</p>
             <p className="text-cream/70">{[hit.street, [hit.postalCode, hit.city].filter(Boolean).join(" ")].filter(Boolean).join(", ")}</p>

@@ -64,12 +64,12 @@ export default function PaymentReturn() {
   const msg = TEXT[art]?.[ok ? 0 : 1] || (ok ? "Erledigt." : "Abgebrochen.");
   return (
     <div className="mx-auto max-w-md space-y-6 text-center">
-      <p className={`display text-6xl ${ok ? "text-lime" : "text-hot"}`}>{ok ? "Erledigt" : "Abgebrochen"}</p>
+      <p className={`display text-4xl ${ok ? "text-lime" : "text-hot"}`}>{ok ? "Erledigt" : "Abgebrochen"}</p>
       <p className="text-lg text-cream/85" data-testid="payment-result">{msg}</p>
       {toApp ? (
-        <a href={appLink} className="btn w-full py-3 text-lg">Zurück zur earlybird.eat-App</a>
+        <a href={appLink} className="btn w-full py-2.5">Zurück zur earlybird.eat-App</a>
       ) : (
-        <button className="btn w-full py-3 text-lg" onClick={() => router.replace(target)}>Weiter</button>
+        <button className="btn w-full py-2.5" onClick={() => router.replace(target)}>Weiter</button>
       )}
       {!toApp && <p className="text-sm"><Link href="/" className="underline">Zur Startseite</Link></p>}
     </div>
