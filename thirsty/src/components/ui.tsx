@@ -4,8 +4,8 @@ import { useCallback, useState, type FormEvent, type ReactNode } from "react";
 import { offerOf, TONE_BG, type OfferView } from "@/lib/offer";
 
 export function Notice({ error, success }: { error?: string; success?: string }) {
-  if (error) return <p role="alert" className="mb-4 rounded-2xl border border-hot/40 bg-hot/10 px-4 py-3 text-sm font-medium text-red-800">{error}</p>;
-  if (success) return <p className="mb-4 rounded-2xl border border-lime/40 bg-lime/10 px-4 py-3 text-sm font-medium text-green-800">{success}</p>;
+  if (error) return <p role="alert" className="mb-3 rounded-xl border border-hot/40 bg-hot/10 px-3 py-2 text-sm font-medium text-red-800">{error}</p>;
+  if (success) return <p className="mb-3 rounded-xl border border-lime/40 bg-lime/10 px-3 py-2 text-sm font-medium text-green-800">{success}</p>;
   return null;
 }
 
@@ -62,18 +62,18 @@ export function OfferArt({ discount, freebie, label, photo, className = "" }: { 
       ) : (
         <div className="absolute -right-1/4 -top-1/3 -z-10 aspect-square w-[90%] rounded-full bg-white/25 blur-3xl" />
       )}
-      {label && <span className="absolute left-4 top-4 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-cream backdrop-blur">{label}</span>}
+      {label && <span className="absolute left-3 top-3 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] font-semibold text-cream backdrop-blur">{label}</span>}
       {/* Angebot vollständig sichtbar, unten links */}
-      <div className={`absolute bottom-4 left-4 right-4 ${photo ? "" : "text-ink"}`}>
+      <div className={`absolute bottom-3 left-3.5 right-3.5 ${photo ? "" : "text-ink"}`}>
         {photo ? (
-          <span className={`inline-flex items-baseline gap-2 rounded-2xl px-4 py-2 ${TONE_BG[o.tone]}`}>
-            <span className="display text-4xl">{o.big}</span>
-            <span className="font-display text-lg uppercase leading-none">{o.small}</span>
+          <span className={`inline-flex items-baseline gap-1.5 rounded-xl px-3 py-1.5 ${TONE_BG[o.tone]}`}>
+            <span className="display text-2xl">{o.big}</span>
+            <span className="font-display text-sm uppercase leading-none">{o.small}</span>
           </span>
         ) : (
           <>
-            <span className="display block text-6xl transition duration-500 group-hover:-translate-y-1">{o.big}</span>
-            <span className="display block text-2xl">{o.small}</span>
+            <span className="display block text-4xl">{o.big}</span>
+            <span className="display block text-base">{o.small}</span>
           </>
         )}
       </div>
@@ -83,9 +83,9 @@ export function OfferArt({ discount, freebie, label, photo, className = "" }: { 
 
 export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   return (
-    <div className="mb-8">
-      <h1 className="display text-5xl text-cream sm:text-6xl">{children}</h1>
-      {sub && <p className="mt-3 text-cream/60">{sub}</p>}
+    <div className="mb-6">
+      <h1 className="display text-3xl text-cream sm:text-4xl">{children}</h1>
+      {sub && <p className="mt-2 text-sm text-cream/60">{sub}</p>}
     </div>
   );
 }
@@ -125,8 +125,8 @@ export function formValues(e: FormEvent<HTMLFormElement>) {
 export function Loading() {
   // Sektglas, das sich leert, solange geladen wird
   return (
-    <div role="status" className="flex flex-col items-center justify-center gap-3 py-16 text-cream/50">
-      <svg viewBox="0 0 40 80" width="40" height="80" aria-hidden className="sekt">
+    <div role="status" className="flex flex-col items-center justify-center gap-3 py-12 text-cream/50">
+      <svg viewBox="0 0 40 80" width="28" height="56" aria-hidden className="sekt">
         <defs>
           <clipPath id="sekt-kelch"><path d="M10 4 H30 L27 34 Q20 42 13 34 Z" /></clipPath>
         </defs>

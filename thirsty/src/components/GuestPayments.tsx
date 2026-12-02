@@ -19,7 +19,7 @@ export function GuestPayments({ user }: { user: User }) {
   return (
     <section className="grid gap-4 sm:grid-cols-2" id="zahlungsmittel">
       <div className="card space-y-3">
-        <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Zahlungsmittel</h2>
+        <h2 className="font-display text-xl uppercase tracking-wide text-cream">Zahlungsmittel</h2>
         <Notice error={error} success={info} />
         {card ? (
           <p className="flex items-center gap-3">
@@ -55,7 +55,7 @@ export function GuestPayments({ user }: { user: User }) {
         </div>
       </div>
       <div className="card">
-        <h2 className="mb-3 font-display text-2xl uppercase tracking-wide text-cream">Belege</h2>
+        <h2 className="mb-3 font-display text-xl uppercase tracking-wide text-cream">Belege</h2>
         {receipts.length === 0 ? (
           <p className="text-sm text-cream/60">Noch keine Zahlungen über earlybird.eat.</p>
         ) : (
@@ -90,7 +90,7 @@ export function DeleteAccount() {
   const router = useRouter();
   return (
     <section className="card border-hot/30">
-      <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Konto löschen</h2>
+      <h2 className="font-display text-xl uppercase tracking-wide text-cream">Konto löschen</h2>
       <Notice error={error} />
       <p className="mt-2 text-sm text-cream/70">
         Löscht dein Konto mit Profil, Buchungen, Bewertungen und hinterlegter Karte endgültig. Belege über Zahlungen bewahren wir ohne

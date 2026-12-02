@@ -22,7 +22,7 @@ export function Spots({ restaurantId: id }: TabProps) {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_24rem]">
       <section className="space-y-3">
-        <h2 className="display text-3xl text-cream">Kommende Angebote</h2>
+        <h2 className="display text-2xl text-cream">Kommende Angebote</h2>
         <Notice success={created ? `${created} ${created === 1 ? "Angebot" : "Angebote"} ausgeschrieben.` : undefined} />
         {spots.length === 0 && <p className="card text-stone-600">Noch nichts ausgeschrieben.</p>}
         <ul className="space-y-2">
@@ -87,7 +87,7 @@ function SpotForm({ restaurantId: id, onCreated, canProtect }: { restaurantId: s
         if (n) onCreated(n);
       }}
     >
-      <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Neues Angebot</h2>
+      <h2 className="font-display text-xl uppercase tracking-wide text-cream">Neues Angebot</h2>
       <Notice error={error} />
       <Field label="Datum"><input className="input" type="date" name="date" defaultValue={dateKey(new Date(Date.now() + (today ? 0 : 864e5)))} required /></Field>
       <div className="grid grid-cols-2 gap-3">

@@ -68,7 +68,7 @@ export function Billing({ restaurantId: id, role }: TabProps) {
       {/* ---------- Auszahlungen ---------- */}
       <section className="card space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Auszahlungen</h2>
+          <h2 className="font-display text-xl uppercase tracking-wide text-cream">Auszahlungen</h2>
           <span className="chip" data-testid="connect-status">
             {a.chargesEnabled ? (a.payoutsEnabled ? "Eingerichtet" : "Zahlungen aktiv, Auszahlung in Prüfung") : a.connected ? "Einrichtung offen" : "Nicht eingerichtet"}
           </span>
@@ -99,7 +99,7 @@ export function Billing({ restaurantId: id, role }: TabProps) {
       {/* ---------- Buchungsgebühr ---------- */}
       <section className="card space-y-3" data-testid="booking-fee">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Buchungsgebühr</h2>
+          <h2 className="font-display text-xl uppercase tracking-wide text-cream">Buchungsgebühr</h2>
           <span className="chip">{freeNow ? `Kostenlos bis ${fee.freeUntil.toLocaleDateString("de-DE")}` : "Aktiv"}</span>
         </div>
         <p className="text-sm text-cream/70">
@@ -122,7 +122,7 @@ export function Billing({ restaurantId: id, role }: TabProps) {
       {/* ---------- Abo (zum Start nicht im Angebot) ---------- */}
       {(SUBSCRIPTIONS_OFFERED || a.plan !== "NONE") && <section className="card space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Abo</h2>
+          <h2 className="font-display text-xl uppercase tracking-wide text-cream">Abo</h2>
           <span className="chip" data-testid="plan-status">
             {a.plan !== "NONE" ? `${PLANS[a.plan].name} · ${PLAN_STATUS_LABEL[a.planStatus]}` : PLAN_STATUS_LABEL.none}
           </span>
@@ -168,7 +168,7 @@ export function Billing({ restaurantId: id, role }: TabProps) {
 
       {/* ---------- Werbung ---------- */}
       <section className="card space-y-3">
-        <h2 className="font-display text-2xl uppercase tracking-wide text-cream">Werbeplatz</h2>
+        <h2 className="font-display text-xl uppercase tracking-wide text-cream">Werbeplatz</h2>
         <p className="text-sm text-cream/70">
           Dein Restaurant erscheint als „Anzeige“ ganz oben in Liste und Karte von {r.city ?? "deiner Stadt"}. Pro Stadt gibt es höchstens{" "}
           {SPONSOR_MAX_PER_CITY} Werbeplätze gleichzeitig, und nur für Restaurants ab 4,0 Sternen.
@@ -188,7 +188,7 @@ export function Billing({ restaurantId: id, role }: TabProps) {
       {/* ---------- Umsätze und Abrechnung ---------- */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="display text-3xl text-cream">Abrechnung</h2>
+          <h2 className="display text-2xl text-cream">Abrechnung</h2>
           <select className="input w-auto" value={month} onChange={(e) => setMonth(e.target.value)} aria-label="Monat">
             {months.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
           </select>
